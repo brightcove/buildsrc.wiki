@@ -1,2 +1,1 @@
-* [[Installation]] provides instructions on including the necessary files into your project.
-* [[Performing a Code Release]] provides information about how to use these scripts to produce a code snapshot corresponding to a release.
+See the sidebar for more information.
