@@ -1,0 +1,3 @@
+In addition to releases intended for wide consumption, it may be useful to "release" something which is still in flux. This is likely to be the case if the standard development process involves fully continuous deployments but some form of more controlled promotion is necessary to use the produced artifacts outside of the standard development environment.
+
+To facilitate this these scripts have the notion of "branch releases". This is supported by setting the `BRANCH_RELEASE` environment variable to a truthy value. This will produce the consistent git tag while avoiding some of the more stringent or comprehensive release machinery. Such releases will include a `-BRANCH` qualifier to indicate that they are not proper releases.
