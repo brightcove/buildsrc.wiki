@@ -27,7 +27,11 @@ are no impediments to local modifications, and each script can be managed indepe
 
 ### Git Submodule
 
-A viable option (if using git) is to pull this dependency in as a submodule. This has the advantages of being manageable through a simple git command, keeping this code out of your main source directory, and allowing for controlled updates to the `buildsrc` version. This is slightly more complex than copypasta, treats all of the contained scripts as a unit (rather than allowing scripts to change independently), and can complicate extension. An example command to configure this approach could be something like (from the project root):
+A viable option (if using git) is to pull this dependency in as a submodule.
+This has the advantages of being manageable through a simple git command,
+keeping this code out of your main source directory, and allowing for controlled updates to the `buildsrc` version.
+This is slightly more complex than copypasta, treats all of the contained scripts as a unit (rather than allowing scripts to change independently),
+and can complicate extension. An example command to configure this approach could be something like (from the project root):
 
 ```shell
 mkdir -p buildsrc
@@ -35,4 +39,13 @@ git submodule add https://github.com/brightcove/buildsrc buildsrc/bc
 ```
 
 This would link this project to the `buildsrc/bc` directory which could allow any local build scripts to be added
-to the `buildsrc` directory. If looking to do anything beyond pulling in a copy of these scripts, make sure to have an understanding of [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
+to the `buildsrc` directory. If looking to do anything beyond pulling in a copy of these scripts,
+make sure to have an understanding of [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
+
+A fresh checkout may not include the subnmodule so this can be complemented by a make target such as:
+
+```make
+buildsrc/bc/%: ; git submodule init && git submodule update
+```
+
+at the top of a Makefile (prior to any includes) which will update the submodule as needed.
